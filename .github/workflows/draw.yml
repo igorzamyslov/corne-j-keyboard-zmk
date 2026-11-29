@@ -12,12 +12,11 @@ on:
       - "config/eyelash_corne.json"
       - "keymap_drawer.config.yaml"
 
-permissions:
-  contents: write
-
 jobs:
   draw:
-    uses: caksoylar/keymap-drawer/.github/workflows/draw-zmk.yml@v0.23.0
+    permissions:
+      contents: write
+    uses: caksoylar/keymap-drawer/.github/workflows/draw-zmk.yml@a44809b8cc718cbff646641f49a8f71a9368336d # v0.23.0
     with:
       commit_message: "[Draw] Update keymap diagram"
       fail_on_error: true
