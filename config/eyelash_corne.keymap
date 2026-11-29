@@ -51,7 +51,6 @@
 
         mtl: mtl {
             compatible = "zmk,behavior-hold-tap";
-            label = "MTL";
             bindings = <&kp>, <&ktap>;
 
             #binding-cells = <2>;
@@ -65,7 +64,6 @@
 
         mtr: mtr {
             compatible = "zmk,behavior-hold-tap";
-            label = "MTR";
             bindings = <&kp>, <&ktap>;
 
             #binding-cells = <2>;
@@ -105,20 +103,6 @@
             #binding-cells = <0>;
             bindings = <&rgb_ug RGB_OFF &gleds 0 &to 0>;
         };
-    };
-
-    rgb_encoder: rgb_encoder {
-        compatible = "zmk,behavior-sensor-rotate";
-        #sensor-binding-cells = <0>;
-        bindings = <&rgb_ug RGB_BRI>, <&rgb_ug RGB_BRD>;
-    };
-
-    scroll_encoder: scroll_encoder {
-        compatible = "zmk,behavior-sensor-rotate";
-        #sensor-binding-cells = <0>;
-        bindings = <&msc SCRL_DOWN>, <&msc SCRL_UP>;
-
-        tap-ms = <100>;
     };
 
     combos {
