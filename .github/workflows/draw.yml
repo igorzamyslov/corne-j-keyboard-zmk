@@ -1,0 +1,22 @@
+name: Draw keymap
+
+# Redraws keymap-drawer/eyelash_corne.svg (shown in the README) whenever the
+# keymap changes on main, and commits it. build.yml ignores keymap-drawer/**,
+# so the render commit doesn't trigger a firmware build or another draw.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "config/*.keymap"
+      - "config/eyelash_corne.json"
+      - "keymap_drawer.config.yaml"
+
+jobs:
+  draw:
+    permissions:
+      contents: write
+    uses: caksoylar/keymap-drawer/.github/workflows/draw-zmk.yml@a44809b8cc718cbff646641f49a8f71a9368336d # v0.23.0
+    with:
+      commit_message: "[Draw] Update keymap diagram"
+      fail_on_error: true
