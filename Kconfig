@@ -32,3 +32,24 @@ config GAMING_LEDS_BLUE
     default 0
 
 endif # GAMING_LEDS
+
+config KEY_PACER
+    bool "Space out key presses sent to the host"
+    default y
+    help
+      A hold-tap resolved as a tap sends its key and the keys typed meanwhile
+      in the same millisecond; some games (Duskers) take only one new key per
+      frame and drop the rest. Delay each key press until KEY_PACER_MS after
+      the previous one. Order is kept; releases are not delayed.
+
+if KEY_PACER
+
+config KEY_PACER_MS
+    int "Minimum time between two key presses (ms)"
+    default 35
+
+config KEY_PACER_SKIP_LAYER
+    int "Do not pace while this layer is active (-1 = always pace)"
+    default 1
+
+endif # KEY_PACER
