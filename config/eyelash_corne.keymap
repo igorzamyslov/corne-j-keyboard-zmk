@@ -41,15 +41,16 @@
         //   tap, tap       = its key twice    tap, then hold  = the layer of the
         //                                     mirrored thumb on the other half
         // (Esc <-> Del, Space <-> Backspace, Tab <-> Enter), so every thumb
-        // layer can be reached with either hand. The tap-dance waits up to
-        // 150 ms for a second tap; any other key press ends the wait at once.
-        // ltm is &lt with a shorter term, because the tap-dance already waited.
+        // layer can be reached with either hand. The second press must come
+        // within 250 ms of the first press (ZMK times it from the press); any
+        // other key press ends the wait at once. ltm is &lt with a shorter
+        // term, because the tap-dance already waited.
         ltm: ltm {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
             bindings = <&mo>, <&kp>;
             flavor = "tap-preferred";
-            tapping-term-ms = <150>;
+            tapping-term-ms = <125>;
         };
 
         // Second press of the tap-dance: hold = mirrored layer, decided as soon
@@ -65,42 +66,42 @@
         td_esc: td_esc {
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
-            tapping-term-ms = <150>;
+            tapping-term-ms = <250>;
             bindings = <&ltm 2 ESC>, <&mir 7 ESC>;
         };
 
         td_spc: td_spc {
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
-            tapping-term-ms = <150>;
+            tapping-term-ms = <250>;
             bindings = <&ltm 3 SPACE>, <&mir 6 SPACE>;
         };
 
         td_tab: td_tab {
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
-            tapping-term-ms = <150>;
+            tapping-term-ms = <250>;
             bindings = <&ltm 4 TAB>, <&mir 5 TAB>;
         };
 
         td_ent: td_ent {
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
-            tapping-term-ms = <150>;
+            tapping-term-ms = <250>;
             bindings = <&ltm 5 ENTER>, <&mir 4 ENTER>;
         };
 
         td_bsp: td_bsp {
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
-            tapping-term-ms = <150>;
+            tapping-term-ms = <250>;
             bindings = <&ltm 6 BACKSPACE>, <&mir 3 BACKSPACE>;
         };
 
         td_del: td_del {
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
-            tapping-term-ms = <150>;
+            tapping-term-ms = <250>;
             bindings = <&ltm 7 DEL>, <&mir 2 DEL>;
         };
 
