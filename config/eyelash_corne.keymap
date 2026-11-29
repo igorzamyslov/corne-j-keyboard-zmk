@@ -36,6 +36,74 @@
             #binding-cells = <1>;
         };
 
+        // Mirror thumbs. Each thumb key is a tap-dance:
+        //   tap            = its key          hold            = its own layer
+        //   tap, tap       = its key twice    tap, then hold  = the layer of the
+        //                                     mirrored thumb on the other half
+        // (Esc <-> Del, Space <-> Backspace, Tab <-> Enter), so every thumb
+        // layer can be reached with either hand. The tap-dance waits up to
+        // 150 ms for a second tap; any other key press ends the wait at once.
+        // ltm is &lt with a shorter term, because the tap-dance already waited.
+        ltm: ltm {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            bindings = <&mo>, <&kp>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <150>;
+        };
+
+        // Second press of the tap-dance: hold = mirrored layer, decided as soon
+        // as another key is pressed; tap = the key twice (it was tapped twice).
+        mir: mir {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            bindings = <&mo>, <&dtap>;
+            flavor = "hold-preferred";
+            tapping-term-ms = <200>;
+        };
+
+        td_esc: td_esc {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <150>;
+            bindings = <&ltm 2 ESC>, <&mir 7 ESC>;
+        };
+
+        td_spc: td_spc {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <150>;
+            bindings = <&ltm 3 SPACE>, <&mir 6 SPACE>;
+        };
+
+        td_tab: td_tab {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <150>;
+            bindings = <&ltm 4 TAB>, <&mir 5 TAB>;
+        };
+
+        td_ent: td_ent {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <150>;
+            bindings = <&ltm 5 ENTER>, <&mir 4 ENTER>;
+        };
+
+        td_bsp: td_bsp {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <150>;
+            bindings = <&ltm 6 BACKSPACE>, <&mir 3 BACKSPACE>;
+        };
+
+        td_del: td_del {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <150>;
+            bindings = <&ltm 7 DEL>, <&mir 2 DEL>;
+        };
+
         mtl: mtl {
             compatible = "zmk,behavior-hold-tap";
             bindings = <&kp>, <&ktap>;
@@ -76,6 +144,16 @@
                 = <&macro_param_1to1 &macro_press &kp MACRO_PLACEHOLDER>
                 , <&macro_pause_for_release>
                 , <&macro_param_1to1 &macro_release &kp MACRO_PLACEHOLDER>
+                ;
+        };
+
+        // Tap a key twice (double tap on a mirror-thumb tap-dance).
+        dtap: dtap {
+            compatible = "zmk,behavior-macro-one-param";
+            #binding-cells = <1>;
+            bindings
+                = <&macro_param_1to1 &macro_tap &kp MACRO_PLACEHOLDER>
+                , <&macro_param_1to1 &macro_tap &kp MACRO_PLACEHOLDER>
                 ;
         };
 
@@ -129,7 +207,7 @@
 &none       &kp Q        &kp W        &kp E         &kp R         &kp T                                              &kp LG(G)                     &kp Y                    &kp U            &kp I         &kp O            &kp P           &kp LBKT
 &caps_word  &mtl LGUI A  &mtl LALT S  &mtl LCTRL D  &mtl LSHFT F  &mtl LS(LA(LC(LGUI))) G                &kp C_PREV  &kp C_PLAY_PAUSE  &kp C_NEXT  &mtr LS(LA(LC(LGUI))) H  &mtr RSHFT J     &mtr RCTRL K  &mtr LEFT_ALT L  &mtr LGUI SEMI  &kp SQT
 &none       &kp Z        &kp X        &kp C         &kp V         &kp B                    &kp C_MUTE                &to_gaming                    &kp N                    &kp M            &kp COMMA     &kp DOT          &kp FSLH        &kp BSLH
-                                      &lt 2 ESC     &lt 3 SPACE   &lt 4 TAB                                                                        &lt 5 ENTER              &lt 6 BACKSPACE  &lt 7 DEL
+                                      &td_esc       &td_spc       &td_tab                                                                          &td_ent                  &td_bsp          &td_del
             >;
 
             sensor-bindings = <&inc_dec_kp C_VOLUME_UP C_VOL_DN>;
