@@ -8,4 +8,5 @@ if((NOT CONFIG_ZMK_SPLIT) OR CONFIG_ZMK_SPLIT_ROLE_CENTRAL)
   # Must link before ZMK's own sources so its listener runs before hid_listener;
   # module sources are added to the app target first.
   target_sources_ifdef(CONFIG_KEY_PACER app PRIVATE src/key_pacer.c)
+  target_sources(app PRIVATE src/layer_latch.c)
 endif()
