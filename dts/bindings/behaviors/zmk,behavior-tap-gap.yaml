@@ -1,0 +1,13 @@
+# Copyright (c) 2025 The ZMK Contributors
+# SPDX-License-Identifier: MIT
+
+description: Key press that waits delay-ms after its key-down before ZMK handles the next key event
+
+compatible: "zmk,behavior-tap-gap"
+
+include: one_param.yaml
+
+properties:
+  delay-ms:
+    type: int
+    default: 30
