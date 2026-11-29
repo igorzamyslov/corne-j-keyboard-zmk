@@ -94,7 +94,7 @@ layers:
   - $$mdi:arrow-right-bold$$
   - $$mdi:keyboard-esc$$
   - $$mdi:keyboard-space$$
-  - number
+  - {t: number, h: number}
   - $$mdi:apple-keyboard-command$$
   - Exit gaming
   - function
