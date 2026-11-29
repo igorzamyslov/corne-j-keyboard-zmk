@@ -111,14 +111,20 @@
     combos {
         compatible = "zmk,combos";
 
+        // Typing layers only: on the gaming layer these keys are Space, Alt,
+        // A, Ctrl and I, and a combo key is held back until the combo is
+        // ruled out (up to the 50 ms combo timeout). Layer 6 is listed so the
+        // combo can switch the toggled numpad off again.
         toggle-num-layer {
             bindings = <&tog 6>;
             key-positions = <28 43>;
+            layers = <0 6>;
         };
 
         softoff {
             bindings = <&soft_off>;
             key-positions = <1 15 29>;
+            layers = <0>;
         };
     };
 
